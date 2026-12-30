@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Kishan Kumar Singh — BS in Data Science & Applications at IIT Madras, SOT Fuel Fellow, exploring AI, Machine Learning, and Formula 1 strategy.">
+    <title>Kishan Kumar Singh — Data Science &amp; F1 Telemetry Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E131C'/%3E%3Ctext x='11' y='43' fill='%23F1F5F9' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3EKS%3C/text%3E%3Ccircle cx='50' cy='41' r='4' fill='%23E10600'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("kks_portfolio_theme");
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.setAttribute("data-theme", savedTheme);
+                }
+            } catch (e) {}
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("anim-ready");
+                setTimeout(function () {
+                    if (!window.__animBooted) {
+                        document.documentElement.classList.remove("anim-ready");
+                    }
+                }, 2600);
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Motion-scrubbed scroll progress rail -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient background grid & subtle aero texture -->
+    <div class="bg-layer" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-aero-texture"></div>
+        <div class="bg-glow bg-glow--crimson"></div>
+        <div class="bg-glow bg-glow--cyan"></div>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="TOP">
+        <div class="container header-inner">
+            <a href="#hero" class="brand" aria-label="Kishan Kumar Singh Home">
+                <span class="brand-mark">KS<span class="accent-dot">.</span></span>
+                <span class="brand-meta">
+                    <span class="brand-name">Kishan Singh</span>
+                    <span class="brand-status">
+                        <span class="status-pulse" aria-hidden="true"></span>
+                        IITM BS · DATA SCIENCE
+                    </span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <div class="nav-pill-group">
+                    <a class="nav-link" href="#about" data-section="about">About</a>
+                    <a class="nav-link" href="#interests" data-section="interests">Interests</a>
+                    <a class="nav-link" href="#education" data-section="education">Education</a>
+                    <a class="nav-link" href="#skills" data-section="skills">Skills</a>
+                    <a class="nav-link" href="#contacts" data-section="contacts">Contact</a>
+                    <a class="nav-link" href="#links" data-section="links">Links</a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Toggle Carbon Dark / Aero Light theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    <span class="theme-toggle-label">Light</span>
+                </button>
+
+                <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav class="mobile-nav" aria-label="Mobile Navigation">
+                <a class="mobile-nav-link" href="#about"><span>01</span> About Me</a>
+                <a class="mobile-nav-link" href="#interests"><span>02</span> My Interests</a>
+                <a class="mobile-nav-link" href="#education"><span>03</span> Education</a>
+                <a class="mobile-nav-link" href="#skills"><span>04</span> Skills</a>
+                <a class="mobile-nav-link" href="#contacts"><span>05</span> Contact Me</a>
+                <a class="mobile-nav-link" href="#links"><span>06</span> Important Links</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="telemetry-eyebrow hero-anim-item">
+                        <span class="sector-tag">SECTOR 00</span>
+                        <span class="eyebrow-divider">//</span>
+                        <span>IIT MADRAS · FOUNDATION LEVEL</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="title-line"><span class="title-reveal">Kishan Kumar</span></span>
+                        <span class="title-line"><span class="title-reveal title-gradient">Singh<span class="accent-dot">.</span></span></span>
+                    </h1>
+
+                    <p class="hero-lead hero-anim-item">
+                        Pursuing the <strong>BS in Data Science and Applications</strong> at
+                        <strong>IIT Madras</strong> &amp; enrolled in the <strong>SOT Fuel Program</strong>
+                        by Unsaid Talks. Building analytical foundations at the intersection of
+                        <strong>AI</strong>, <strong>Machine Learning</strong>, and <strong>Formula 1 strategy</strong>.
+                    </p>
+
+                    <div class="hero-cta-row hero-anim-item">
+                        <a href="#interests" class="btn btn-primary magnetic-btn">
+                            <span>Explore F1 &amp; AI Lab</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="#contacts" class="btn btn-secondary magnetic-btn">
+                            <span>Get in Touch</span>
+                        </a>
+                    </div>
+
+                    <!-- Factual Telemetry Strip -->
+                    <div class="hero-telemetry-strip hero-anim-item">
+                        <div class="telemetry-stat">
+                            <span class="stat-label">DEGREE TRACK</span>
+                            <span class="stat-value">IIT Madras BS</span>
+                            <span class="stat-sub">Data Science &amp; Applications</span>
+                        </div>
+                        <div class="telemetry-stat">
+                            <span class="stat-label">FELLOWSHIP</span>
+                            <span class="stat-value">SOT Fuel</span>
+                            <span class="stat-sub">By Unsaid Talks</span>
+                        </div>
+                        <div class="telemetry-stat">
+                            <span class="stat-label">FOCUS DOMAIN</span>
+                            <span class="stat-value">AI · ML · F1</span>
+                            <span class="stat-sub">Strategy &amp; Telemetry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Framed Portrait + Anime.js Circuit Telemetry Trace -->
+                <div class="hero-visual">
+                    <div class="telemetry-frame hero-frame">
+                        <div class="frame-header">
+                            <span class="frame-code">UNIT // KKS-2026</span>
+                            <span class="frame-badge">
+                                <span class="badge-dot" aria-hidden="true"></span>
+                                ACTIVE BUILDER
+                            </span>
+                        </div>
+
+                        <div class="portrait-wrapper" data-parallax="hero">
+                            <img src="./photo/image 1.jpeg" alt="Kishan Kumar Singh presenting portfolio code at a podium with his laptop" class="portrait-img" loading="eager">
+                            <div class="portrait-overlay"></div>
+                            <span class="corner-tick tl" aria-hidden="true"></span>
+                            <span class="corner-tick tr" aria-hidden="true"></span>
+                            <span class="corner-tick bl" aria-hidden="true"></span>
+                            <span class="corner-tick br" aria-hidden="true"></span>
+                        </div>
+
+                        <!-- Anime.js SVG Circuit & Telemetry Trace -->
+                        <div class="hero-circuit-bar">
+                            <svg class="circuit-svg" viewBox="0 0 420 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Animated telemetry waveform and circuit trace">
+                                <!-- Subtle background track -->
+                                <path d="M12 52 L68 52 L92 22 L158 22 L182 44 L244 44 L274 16 L338 16 L364 38 L408 38" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- Anime.js Drawable Primary Crimson Racing Line -->
+                                <path class="circuit-draw circuit-draw--primary" d="M12 52 L68 52 L92 22 L158 22 L182 44 L244 44 L274 16 L338 16 L364 38 L408 38" stroke="#E10600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- Anime.js Drawable Secondary Cyan Data Trace -->
+                                <path class="circuit-draw circuit-draw--cyan" d="M12 60 L110 60 L134 36 L210 36 L236 58 L308 58 L334 30 L408 30" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                <!-- Telemetry Sector Nodes -->
+                                <circle class="circuit-node" cx="92" cy="22" r="4" fill="#E10600" />
+                                <circle class="circuit-node" cx="182" cy="44" r="4" fill="#38BDF8" />
+                                <circle class="circuit-node" cx="274" cy="16" r="4" fill="#10B981" />
+                                <circle class="circuit-node" cx="364" cy="38" r="4" fill="#E10600" />
+                            </svg>
+                            <div class="circuit-meta">
+                                <span>LAP TRACE: CODE → DATA → STRATEGY</span>
+                                <span class="mono-live">STATUS: LEARNING &amp; SHIPPING</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01: ABOUT ME -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <div class="section-kicker">
+                        <span class="kicker-num">01</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-text">PROFILE // ABOUT ME</span>
+                    </div>
+                    <h2 class="section-title">Building analytical depth from the ground up.</h2>
+                </div>
+
+                <div class="about-bento">
+                    <article class="bento-card about-story reveal-item">
+                        <div class="card-tag">IDENTITY &amp; MISSION</div>
+                        <p class="story-lead">
+                            Hi, I’m <strong>Kishan Kumar Singh</strong>, currently pursuing the
+                            <strong>BS in Data Science and Applications</strong> from <strong>IIT Madras</strong>.
+                        </p>
+                        <p class="story-body">
+                            I’m currently in the <strong>Foundation level</strong> of the program and enrolled in the
+                            <strong>SOT Fuel Program by Unsaid Talks</strong>. Every step of my journey focuses on turning
+                            first-principles mathematics, statistics, and programming into practical analytical capability.
+                        </p>
+
+                        <div class="pillar-chips">
+                            <span class="chip">IIT Madras BS</span>
+                            <span class="chip">Foundation Level</span>
+                            <span class="chip">SOT Fuel Program</span>
+                            <span class="chip">Unsaid Talks</span>
+                        </div>
+
+                        <div class="about-highlights">
+                            <div class="highlight-box">
+                                <span class="highlight-label">CORE TRACK</span>
+                                <span class="highlight-text">Programming, Mathematics &amp; Data Reasoning</span>
+                            </div>
+                            <div class="highlight-box">
+                                <span class="highlight-label">APPROACH</span>
+                                <span class="highlight-text">Learn foundations deeply, build visibly, iterate fast</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="bento-card about-photo-card reveal-item">
+                        <div class="card-tag">IN THE WORKSPACE</div>
+                        <div class="photo-stage" data-parallax="about">
+                            <img src="./photo/image 2.png" alt="Kishan Kumar Singh working on laptop at iHub Anubhuti IIITD Foundation" class="stage-img" loading="lazy">
+                            <div class="stage-caption">
+                                <span class="caption-dot" aria-hidden="true"></span>
+                                <span>Deep Focus · iHub Anubhuti – IIITD Foundation</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: MY INTERESTS & F1 STRATEGY VISUALIZER -->
+        <section class="section" id="interests">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <div class="section-kicker">
+                        <span class="kicker-num">02</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-text">DOMAINS // MY INTERESTS</span>
+                    </div>
+                    <h2 class="section-title">Where Data Science &amp; AI meet Formula 1.</h2>
+                </div>
+
+                <div class="interests-layout">
+                    <article class="bento-card interests-narrative reveal-item">
+                        <div class="card-tag">CURIOSITY ENGINE</div>
+                        <p class="story-lead">
+                            I’m interested in <strong>data science</strong>, <strong>AI</strong>,
+                            <strong>machine learning</strong>, and <strong>technology</strong>.
+                        </p>
+                        <p class="story-body">
+                            I’m particularly fascinated by how these fields are applied in <strong>Formula 1</strong>—from
+                            tire management and race strategy to performance analysis and decision-making under pressure.
+                            I’m currently building my foundations in programming, mathematics, and data science while
+                            exploring how these skills can be applied to real-world problems.
+                        </p>
+
+                        <div class="f1-pillars">
+                            <div class="f1-pillar-item">
+                                <span class="pillar-index">A1</span>
+                                <div>
+                                    <h3>Tire Management</h3>
+                                    <p>Modeling compound degradation, thermal curves, and stint longevity across track conditions.</p>
+                                </div>
+                            </div>
+                            <div class="f1-pillar-item">
+                                <span class="pillar-index">A2</span>
+                                <div>
+                                    <h3>Race Strategy</h3>
+                                    <p>Evaluating undercut/overcut pit windows and probabilistic safety-car scenarios.</p>
+                                </div>
+                            </div>
+                            <div class="f1-pillar-item">
+                                <span class="pillar-index">A3</span>
+                                <div>
+                                    <h3>Performance Analysis</h3>
+                                    <p>Translating raw telemetry traces into decisive sector-by-sector engineering insights.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Interactive Anime.js F1 Strategy Telemetry Lab -->
+                    <div class="bento-card telemetry-lab reveal-item">
+                        <div class="lab-top">
+                            <div>
+                                <div class="card-tag">INTERACTIVE STRATEGY VISUALIZER</div>
+                                <h3 class="lab-title">Tire Degradation &amp; Pit-Window Model</h3>
+                            </div>
+                            <span class="lab-chip">POWERED BY ANIME.JS</span>
+                        </div>
+
+                        <div class="compound-tabs" role="tablist" aria-label="Select Formula 1 Tire Compound">
+                            <button type="button" class="compound-btn active" role="tab" aria-selected="true" data-compound="soft">
+                                <span class="tire-ring tire-soft" aria-hidden="true">S</span>
+                                <span>SOFT C5</span>
+                            </button>
+                            <button type="button" class="compound-btn" role="tab" aria-selected="false" data-compound="medium">
+                                <span class="tire-ring tire-medium" aria-hidden="true">M</span>
+                                <span>MEDIUM C3</span>
+                            </button>
+                            <button type="button" class="compound-btn" role="tab" aria-selected="false" data-compound="hard">
+                                <span class="tire-ring tire-hard" aria-hidden="true">H</span>
+                                <span>HARD C1</span>
+                            </button>
+                        </div>
+
+                        <div class="telemetry-chart-box">
+                            <svg class="f1-chart-svg" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tire compound grip degradation curve">
+                                <!-- Chart Grid Lines -->
+                                <g stroke="currentColor" stroke-opacity="0.1" stroke-width="1">
+                                    <line x1="40" y1="25" x2="440" y2="25" />
+                                    <line x1="40" y1="65" x2="440" y2="65" />
+                                    <line x1="40" y1="105" x2="440" y2="105" />
+                                    <line x1="40" y1="145" x2="440" y2="145" />
+                                    <line x1="40" y1="175" x2="440" y2="175" />
+                                    <line x1="40" y1="25" x2="40" y2="175" />
+                                </g>
+
+                                <!-- Pit Window Shaded Band -->
+                                <rect id="pitWindowRect" x="150" y="25" width="76" height="150" rx="4" fill="#E10600" fill-opacity="0.16" stroke="#E10600" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3" />
+                                <text id="pitWindowLabel" x="188" y="42" text-anchor="middle" fill="#FF6B6B" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">PIT WINDOW</text>
+
+                                <!-- Axis Labels -->
+                                <text x="32" y="30" text-anchor="end" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">100%</text>
+                                <text x="32" y="108" text-anchor="end" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">60%</text>
+                                <text x="32" y="177" text-anchor="end" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">20%</text>
+                                <text x="55" y="196" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">LAP 01</text>
+                                <text x="230" y="196" text-anchor="middle" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">STINT PROGRESSION</text>
+                                <text x="435" y="196" text-anchor="end" fill="currentColor" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="9">LAP 45</text>
+
+                                <!-- Reference Ghost Curve -->
+                                <path d="M40 34 C140 42, 260 80, 440 128" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                                <!-- Active Drawable Compound Curve -->
+                                <path id="tireCurvePath" class="tire-curve-draw" d="M40 28 C110 34, 175 68, 235 132 C280 164, 345 170, 440 173" stroke="#E10600" stroke-width="3" stroke-linecap="round" />
+
+                                <!-- Highlight Node on Cliff -->
+                                <circle id="cliffMarker" cx="205" cy="96" r="5.5" fill="#E10600" stroke="#080B10" stroke-width="2" />
+                            </svg>
+                        </div>
+
+                        <div class="lab-metrics">
+                            <div class="lab-metric">
+                                <span class="metric-label">PEAK GRIP</span>
+                                <span class="metric-val" id="metricGrip">98%</span>
+                            </div>
+                            <div class="lab-metric">
+                                <span class="metric-label">OPTIMAL STINT</span>
+                                <span class="metric-val" id="metricStint">14–18 Laps</span>
+                            </div>
+                            <div class="lab-metric">
+                                <span class="metric-label">STRATEGY CALL</span>
+                                <span class="metric-val" id="metricCall">Aggressive Undercut</span>
+                            </div>
+                        </div>
+                        <p class="lab-note">Conceptual F1 telemetry simulation reflecting interest in race strategy modeling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: EDUCATION TIMELINE -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <div class="section-kicker">
+                        <span class="kicker-num">03</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-text">ACADEMIC TRACK // EDUCATION</span>
+                    </div>
+                    <h2 class="section-title">A disciplined progression toward Data Science.</h2>
+                </div>
+
+                <div class="timeline-shell">
+                    <!-- Anime.js Vertical Telemetry Spine SVG -->
+                    <svg class="timeline-spine-svg" viewBox="0 0 24 420" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="12" y1="12" x2="12" y2="408" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+                        <line class="timeline-spine-draw" x1="12" y1="12" x2="12" y2="408" stroke="#E10600" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+
+                    <div class="timeline-list">
+                        <article class="timeline-card bento-card reveal-item is-current">
+                            <span class="timeline-node timeline-node--live" aria-hidden="true"></span>
+                            <div class="timeline-top">
+                                <span class="timeline-year">2026 – PRESENT</span>
+                                <span class="timeline-badge timeline-badge--live">ACTIVE · FOUNDATION LEVEL</span>
+                            </div>
+                            <h3 class="timeline-school">IIT Madras</h3>
+                            <p class="timeline-detail">BS in Data Science and Applications — also enrolled in the SOT Fuel Program by Unsaid Talks.</p>
+                        </article>
+
+                        <article class="timeline-card bento-card reveal-item">
+                            <span class="timeline-node" aria-hidden="true"></span>
+                            <div class="timeline-top">
+                                <span class="timeline-year">2022 – 2024</span>
+                                <span class="timeline-badge">COMPLETED</span>
+                            </div>
+                            <h3 class="timeline-school">The Millennium School</h3>
+                            <p class="timeline-detail">Academic cohort 2022–2024, strengthening analytical and quantitative readiness.</p>
+                        </article>
+
+                        <article class="timeline-card bento-card reveal-item">
+                            <span class="timeline-node" aria-hidden="true"></span>
+                            <div class="timeline-top">
+                                <span class="timeline-year">2008 – 2022</span>
+                                <span class="timeline-badge">COMPLETED</span>
+                            </div>
+                            <h3 class="timeline-school">Saint James School</h3>
+                            <p class="timeline-detail">Foundational schooling years spanning 2008–2022.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: SKILLS MATRIX -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header section-header--split reveal-item">
+                    <div>
+                        <div class="section-kicker">
+                            <span class="kicker-num">04</span>
+                            <span class="kicker-line" aria-hidden="true"></span>
+                            <span class="kicker-text">CORE STACK // SKILLS</span>
+                        </div>
+                        <h2 class="section-title">Foundations in code, math &amp; structured thinking.</h2>
+                    </div>
+
+                    <div class="skill-filters" role="group" aria-label="Filter skills by category">
+                        <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+                        <button type="button" class="filter-btn" data-filter="tech">Code &amp; Web</button>
+                        <button type="button" class="filter-btn" data-filter="quant">Math &amp; Logic</button>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Skill 1: HTML -->
+                    <article class="skill-card bento-card reveal-item" data-category="tech">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #F97316;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <path class="skill-draw" d="M9 8H39L36 37L24 41L12 37L9 8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                                    <path class="skill-draw" d="M16 17H32L31 23H17L18 30L24 32L30 30L30.5 26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">WEB // 01</span>
+                        </div>
+                        <h3 class="skill-name">HTML</h3>
+                        <p class="skill-desc">Semantic document structure, accessible landmarks, forms, and clean web markup.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 86%; --skill-color: #F97316;"></span></div>
+                    </article>
+
+                    <!-- Skill 2: CSS -->
+                    <article class="skill-card bento-card reveal-item" data-category="tech">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #38BDF8;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <rect class="skill-draw" x="8" y="10" width="32" height="28" rx="4" stroke="currentColor" stroke-width="2.2" />
+                                    <path class="skill-draw" d="M8 19H40M19 19V38M28 26H35M28 32H33" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">STYLE // 02</span>
+                        </div>
+                        <h3 class="skill-name">CSS</h3>
+                        <p class="skill-desc">Responsive Flexbox &amp; Grid layouts, custom properties, media queries, and visual hierarchy.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 82%; --skill-color: #38BDF8;"></span></div>
+                    </article>
+
+                    <!-- Skill 3: Python -->
+                    <article class="skill-card bento-card reveal-item" data-category="tech">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #FACC15;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <path class="skill-draw" d="M24 9C17.5 9 18 12.5 18 15.5V20H30V22H14C10.8 22 9 24.8 9 29C9 33.2 10.8 35.5 14 35.5H17V31C17 27.8 19.6 25.5 23 25.5H30C32.5 25.5 34.5 23.5 34.5 21V15.5C34.5 11.8 31.2 9 24 9Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+                                    <path class="skill-draw" d="M24 39C30.5 39 30 35.5 30 32.5V28H18V26H34C37.2 26 39 23.2 39 19C39 14.8 37.2 12.5 34 12.5H31V17C31 20.2 28.4 22.5 25 22.5H18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle class="skill-dot" cx="21.5" cy="14" r="1.5" fill="currentColor" />
+                                    <circle class="skill-dot" cx="26.5" cy="34" r="1.5" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">CODE // 03</span>
+                        </div>
+                        <h3 class="skill-name">Python</h3>
+                        <p class="skill-desc">Core programming syntax, data structures, scripting, and problem solving for data science.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 80%; --skill-color: #FACC15;"></span></div>
+                    </article>
+
+                    <!-- Skill 4: Mathematics -->
+                    <article class="skill-card bento-card reveal-item" data-category="quant">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #10B981;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <path class="skill-draw" d="M12 12H35L21 24L35 36H12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path class="skill-draw" d="M10 40C15 34 22 14 38 10" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">QUANT // 04</span>
+                        </div>
+                        <h3 class="skill-name">Mathematics</h3>
+                        <p class="skill-desc">Foundational mathematical reasoning supporting machine learning, functions, and modeling.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 84%; --skill-color: #10B981;"></span></div>
+                    </article>
+
+                    <!-- Skill 5: Statistics -->
+                    <article class="skill-card bento-card reveal-item" data-category="quant">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #E10600;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <path class="skill-draw" d="M9 38H39M9 10V38" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                                    <path class="skill-draw" d="M12 34C17 34 19 14 25 14C31 14 33 34 38 34" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+                                    <line class="skill-draw" x1="25" y1="14" x2="25" y2="38" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">DATA // 05</span>
+                        </div>
+                        <h3 class="skill-name">Statistics</h3>
+                        <p class="skill-desc">Probability intuition, distributions, variability analysis, and evidence-based conclusions.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 82%; --skill-color: #E10600;"></span></div>
+                    </article>
+
+                    <!-- Skill 6: Computational Thinking -->
+                    <article class="skill-card bento-card reveal-item" data-category="quant">
+                        <div class="skill-top">
+                            <div class="skill-icon-box" style="--skill-color: #A78BFA;">
+                                <svg class="skill-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                                    <circle class="skill-draw" cx="14" cy="14" r="4" stroke="currentColor" stroke-width="2.1" />
+                                    <circle class="skill-draw" cx="34" cy="14" r="4" stroke="currentColor" stroke-width="2.1" />
+                                    <circle class="skill-draw" cx="24" cy="25" r="4.5" stroke="currentColor" stroke-width="2.1" />
+                                    <circle class="skill-draw" cx="14" cy="36" r="4" stroke="currentColor" stroke-width="2.1" />
+                                    <circle class="skill-draw" cx="34" cy="36" r="4" stroke="currentColor" stroke-width="2.1" />
+                                    <path class="skill-draw" d="M17 17L21 21.5M31 17L27 21.5M21 28.5L17 33M27 28.5L31 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <span class="skill-tag">LOGIC // 06</span>
+                        </div>
+                        <h3 class="skill-name">Computational Thinking</h3>
+                        <p class="skill-desc">Breaking complex problems into systematic algorithms, state transitions, and abstractions.</p>
+                        <div class="skill-meter"><span class="skill-meter-fill" style="--meter: 85%; --skill-color: #A78BFA;"></span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: CONTACT & IMPORTANT LINKS -->
+        <section class="section" id="contacts">
+            <div class="container">
+                <div class="section-header reveal-item">
+                    <div class="section-kicker">
+                        <span class="kicker-num">05</span>
+                        <span class="kicker-line" aria-hidden="true"></span>
+                        <span class="kicker-text">PIT-WALL COMMS // CONTACT &amp; LINKS</span>
+                    </div>
+                    <h2 class="section-title">Open a direct line to connect or collaborate.</h2>
+                </div>
+
+                <div class="connect-grid">
+                    <!-- Contact Form -->
+                    <div class="bento-card contact-card reveal-item">
+                        <div class="card-tag">DIRECT MESSAGE</div>
+                        <h3 class="contact-heading">Send a Note</h3>
+                        <p class="contact-sub">Want to discuss Data Science, AI, Formula 1 analytics, or web projects? Drop your details below.</p>
+
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="name">Name <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name">
+                                </div>
+                                <div class="form-field">
+                                    <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                                    <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="phone">Phone Number <span class="opt-tag">(Optional)</span></label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                                </div>
+                                <div class="form-field">
+                                    <label for="topic">Topic</label>
+                                    <select id="topic" name="topic">
+                                        <option value="Data Science &amp; AI">Data Science &amp; AI</option>
+                                        <option value="Formula 1 Analytics">Formula 1 Analytics</option>
+                                        <option value="IITM / Collaboration">IITM / Collaboration</option>
+                                        <option value="General Hello">General Hello</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="message">Message <span aria-hidden="true">*</span></label>
+                                <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary magnetic-btn" id="submitBtn">
+                                    <span>Transmit Message</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                                    </svg>
+                                </button>
+                                <span class="form-hint">Static preview form — validates &amp; prepares copyable message</span>
+                            </div>
+
+                            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
+                        </form>
+                    </div>
+
+                    <!-- Important Links Hub -->
+                    <aside class="bento-card links-card reveal-item" id="links">
+                        <div class="card-tag">IMPORTANT LINKS</div>
+                        <h3 class="contact-heading">Find Me Online</h3>
+                        <p class="contact-sub">Explore code repositories, connect professionally, or say hi across my verified profiles.</p>
+
+                        <div class="social-stack">
+                            <a class="social-tile" href="https://github.com/kishankumar172006-glitch" target="_blank" rel="noopener noreferrer" title="View my GitHub">
+                                <span class="social-icon social-icon--github" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                    </svg>
+                                </span>
+                                <span class="social-copy">
+                                    <strong>GitHub</strong>
+                                    <span>@kishankumar172006-glitch</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <a class="social-tile" href="https://www.linkedin.com/in/kishan-singh-b65624258/?isSelfProfile=true" target="_blank" rel="noopener noreferrer" title="View my LinkedIn">
+                                <span class="social-icon social-icon--linkedin" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                    </svg>
+                                </span>
+                                <span class="social-copy">
+                                    <strong>LinkedIn</strong>
+                                    <span>Kishan Singh · Professional Profile</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <a class="social-tile" href="https://www.instagram.com/kishansingh_1706/?hl=en" target="_blank" rel="noopener noreferrer" title="View my Instagram">
+                                <span class="social-icon social-icon--instagram" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                    </svg>
+                                </span>
+                                <span class="social-copy">
+                                    <strong>Instagram</strong>
+                                    <span>@kishansingh_1706</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                        <div class="links-footer-meta">
+                            <span class="meta-label">CURRENTLY BASED IN</span>
+                            <span class="meta-val">IIT Madras BS Ecosystem · SOT Fuel</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">&copy; 2026 Kishan Kumar Singh. All rights reserved.</p>
+            <div class="footer-right">
+                <span class="footer-tech">Animated with Motion &amp; Anime.js</span>
+                <a href="#TOP" class="back-to-top" aria-label="Scroll back to top">
+                    <span>Top</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
